@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cv-builder — Estudio de aplicación</title>
+<style>
+  :root{
+    --paper:#f6f1e7;
+    --paper-deep:#efe7d7;
+    --ink:#1d1a16;
+    --ink-soft:#5d564b;
+    --rule:#2a261f;
+    --crimson:#a51c30;
+    --crimson-deep:#7c1424;
+    --ok:#2d6a4f;
+    --card:#fbf8f1;
+    --shadow:0 1px 0 rgba(29,26,22,.08), 0 12px 34px -18px rgba(29,26,22,.45);
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+    --mono:Consolas,"Courier New",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--serif);color:var(--ink);background:var(--paper);
+    background-image:
+      radial-gradient(rgba(29,26,22,.05) .8px, transparent .8px),
+      linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+    background-size:22px 22px, 100% 100%;
+    min-height:100vh;
+  }
+  .sheet{max-width:1080px;margin:0 auto;padding:48px 32px 96px}
+
+  /* ---------- masthead ---------- */
+  header{border-bottom:3px double var(--rule);padding-bottom:18px;margin-bottom:8px}
+  .kicker{
+    font-family:var(--mono);font-size:11px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--crimson);margin-bottom:10px;
+  }
+  h1{font-size:clamp(34px,5vw,54px);font-weight:700;letter-spacing:-.01em;line-height:1.02}
+  h1 em{font-style:italic;color:var(--crimson)}
+  .standfirst{margin-top:10px;color:var(--ink-soft);font-size:15px;font-style:italic}
+  .folio{display:flex;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.14em;color:var(--ink-soft);
+    text-transform:uppercase;padding:8px 0 26px;border-bottom:1px solid rgba(42,38,31,.25)}
+
+  /* ---------- section headings (echo the resume) ---------- */
+  .sec{
+    display:flex;align-items:baseline;gap:14px;margin:38px 0 14px;
+  }
+  .sec h2{
+    font-size:15px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;
+    white-space:nowrap;
+  }
+  .sec .no{font-family:var(--mono);font-size:11px;color:var(--crimson)}
+  .sec::after{content:"";flex:1;border-bottom:1.5px solid var(--rule);transform:translateY(-4px)}
+
+  /* ---------- compose form ---------- */
+  .compose{display:grid;grid-template-columns:1fr 320px;gap:22px}
+  @media(max-width:820px){.compose{grid-template-columns:1fr}}
+  textarea,input,select{
+    width:100%;font-family:var(--serif);font-size:15px;color:var(--ink);
+    background:var(--card);border:1px solid rgba(42,38,31,.35);border-radius:2px;
+    padding:12px 14px;box-shadow:inset 0 1px 3px rgba(29,26,22,.06);
+  }
+  textarea{min-height:340px;resize:vertical;line-height:1.55}
+  textarea:focus,input:focus,select:focus{outline:2px solid var(--crimson);outline-offset:-1px}
+  label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-soft);margin:0 0 6px}
+  .aside{display:flex;flex-direction:column;gap:16px}
+  .aside .hint{font-size:13px;color:var(--ink-soft);font-style:italic;line-height:1.5}
+
+  button.primary{
+    font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:.04em;
+    color:var(--paper);background:var(--crimson);border:none;border-radius:2px;
+    padding:15px 22px;cursor:pointer;box-shadow:var(--shadow);
+    transition:transform .12s ease, background .2s ease;
+  }
+  button.primary:hover{background:var(--crimson-deep);transform:translateY(-1px)}
+  button.primary:disabled{opacity:.55;cursor:progress;transform:none}
+
+  /* press animation */
+  .pressing{position:relative;overflow:hidden}
+  .pressing::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent 30%,rgba(246,241,231,.35) 50%,transparent 70%);
+    animation:sweep 1.2s linear infinite;
+  }
+  @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+  /* ---------- result ---------- */
+  #result{display:none}
+  .stamp-row{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+  .stat{
+    background:var(--card);border:1px solid rgba(42,38,31,.3);border-radius:2px;
+    box-shadow:var(--shadow);padding:18px 22px;min-width:150px;flex:0 0 auto;
+    opacity:0;transform:translateY(10px);animation:rise .5s ease forwards;
+  }
+  .stat .v{font-size:34px;font-weight:700;line-height:1}
+  .stat .v.crimson{color:var(--crimson)}
+  .stat .v.ok{color:var(--ok)}
+  .stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+  .stat:nth-child(2){animation-delay:.08s}.stat:nth-child(3){animation-delay:.16s}
+  .stat:nth-child(4){animation-delay:.24s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .kw{margin-top:20px}
+  .kw h3{font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:13px;padding:4px 11px;border-radius:999px;border:1px solid}
+  .chip.have{border-color:rgba(45,106,79,.5);color:var(--ok);background:rgba(45,106,79,.07)}
+  .chip.miss{border-color:rgba(165,28,48,.4);color:var(--crimson-deep);
+    background:rgba(165,28,48,.06);text-decoration:line-through 1px rgba(165,28,48,.4)}
+
+  .downloads{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  a.dl{
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink);background:var(--card);
+    border:1px solid var(--rule);border-radius:2px;padding:10px 16px;
+    transition:all .15s ease;
+  }
+  a.dl:hover{background:var(--ink);color:var(--paper)}
+  a.dl.pdf{background:var(--crimson);border-color:var(--crimson);color:var(--paper);font-weight:700}
+  a.dl.pdf:hover{background:var(--crimson-deep)}
+
+  .warn{margin-top:16px;font-size:14px;color:var(--crimson-deep);font-style:italic}
+  #error{display:none;margin-top:18px;padding:14px 18px;border-left:4px solid var(--crimson);
+    background:rgba(165,28,48,.06);font-size:14px}
+
+  /* ---------- history ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--ink-soft);text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--rule)}
+  td{padding:11px 12px;border-bottom:1px solid rgba(42,38,31,.16);vertical-align:middle}
+  tr:hover td{background:rgba(165,28,48,.035)}
+  td .mini{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
+  td a{color:var(--crimson);font-weight:700;text-decoration:none;margin-right:10px}
+  td a:hover{text-decoration:underline}
+  .empty{padding:26px 12px;color:var(--ink-soft);font-style:italic}
+
+  footer{margin-top:64px;padding-top:14px;border-top:3px double var(--rule);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between}
+
+  /* ---------- history housekeeping ---------- */
+  button.ghost{
+    font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--crimson-deep);background:transparent;border:1px solid rgba(165,28,48,.45);
+    border-radius:2px;padding:6px 12px;cursor:pointer;transition:all .15s ease;
+  }
+  button.ghost:hover{background:var(--crimson);border-color:var(--crimson);color:var(--paper)}
+  button.del{
+    font-family:var(--mono);font-size:13px;line-height:1;color:var(--ink-soft);
+    background:transparent;border:1px solid rgba(42,38,31,.25);border-radius:2px;
+    width:26px;height:26px;cursor:pointer;transition:all .15s ease;
+  }
+  button.del:hover{color:var(--paper);background:var(--crimson);border-color:var(--crimson)}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="kicker">Career Operating System · local · honesto</div>
+    <h1>cv-builder <em>estudio de aplicación</em></h1>
+    <p class="standfirst">Pegue una descripción de puesto; reciba un currículum Harvard de una página,
+    verificado contra filtros ATS y trazable línea por línea a su historial real.</p>
+  </header>
+  <div class="folio"><span id="who">…</span><span id="today"></span></div>
+
+  <div class="sec"><span class="no">§1</span><h2>Descubrir puestos (opcional)</h2></div>
+  <div class="compose">
+    <div>
+      <label for="fjKeywords">Palabras clave (separadas por coma)</label>
+      <input id="fjKeywords" placeholder="data, python, sql, developer">
+      <div id="fjResults" style="margin-top:14px"></div>
+    </div>
+    <div class="aside">
+      <button class="ghost" id="fjBtn" onclick="findJobs()"
+              style="padding:12px 16px;font-size:11px">Buscar en bolsas públicas</button>
+      <p class="hint">Consulta APIs públicas oficiales (Greenhouse/Lever) de las empresas en
+      <code>config/job_sources.yaml</code>. Filtra remoto + junior/mid y ranquea contra tu
+      perfil. «Usar» carga la oferta en el formulario de abajo. También puedes
+      saltarte esto y pegar cualquier oferta directamente.</p>
+    </div>
+  </div>
+
+  <div class="sec"><span class="no">§2</span><h2>Descripción del puesto</h2></div>
+  <div class="compose">
+    <div>
+      <label for="jd">Texto de la oferta</label>
+      <textarea id="jd" placeholder="Pegue aquí la descripción completa del puesto…"></textarea>
+    </div>
+    <div class="aside">
+      <div>
+        <label for="company">Empresa / etiqueta</label>
+        <input id="company" placeholder="p. ej. Acme Corp">
+      </div>
+      <div>
+        <label for="lang">Idioma del CV</label>
+        <select id="lang">
+          <option value="en" selected>Inglés</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+      <button class="primary" id="go" onclick="generate()">Componer aplicación&nbsp;→</button>
+      <p class="hint">Se genera PDF Harvard, DOCX, Markdown, texto ATS, JSON y LaTeX.
+      Todo queda archivado en <code>output/</code> y descargable aquí mismo.
+      Nada se inventa: cada viñeta es trazable a su Master&nbsp;DB.</p>
+    </div>
+  </div>
+  <div id="error"></div>
+
+  <section id="result">
+    <div class="sec"><span class="no">§3</span><h2>Resultado</h2></div>
+    <div class="stamp-row" id="stats"></div>
+    <div class="kw" id="kwHave"></div>
+    <div class="kw" id="kwMiss"></div>
+    <div class="downloads" id="downloads"></div>
+    <div class="warn" id="warns"></div>
+    <div class="compose" style="margin-top:22px">
+      <div>
+        <label for="afUrl">URL de la página de aplicación (autollenado)</label>
+        <input id="afUrl" placeholder="https://boards.greenhouse.io/empresa/jobs/123">
+      </div>
+      <div class="aside">
+        <button class="ghost" id="afBtn" onclick="autofillNow()"
+                style="padding:12px 16px;font-size:11px">Abrir y autollenar ⚡</button>
+        <div id="afResult" class="hint"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec"><span class="no">§4</span><h2>Archivo de aplicaciones</h2>
+    <button class="ghost" id="clearAll" onclick="deleteAll()" style="display:none">
+      Limpiar todo</button></div>
+  <div id="history"><p class="empty">Cargando historial…</p></div>
+
+  <div class="sec"><span class="no">§5</span><h2>Perfil activo</h2></div>
+  <div class="compose">
+    <div>
+      <div id="profileCard" class="stat" style="opacity:1;transform:none;animation:none;min-width:0">
+        <div class="v" id="pName" style="font-size:22px">…</div>
+        <div class="k" id="pMeta"></div>
+      </div>
+      <p class="hint" style="margin-top:12px">Para usar la herramienta con <strong>otra persona</strong>:
+      sube su(s) CV en PDF y se creará el esqueleto de su base de carrera con el contacto
+      pre-extraído. Los datos actuales se respaldan automáticamente antes de reemplazarse.
+      Luego completa los <code>TODO</code> en <code>master_resume/*.yaml</code>
+      (guía en <code>EXTRACTED_SOURCES.md</code>) — nada se inventa.</p>
+    </div>
+    <div class="aside">
+      <div>
+        <label for="cvFiles">CV en PDF (uno o varios)</label>
+        <input id="cvFiles" type="file" accept=".pdf" multiple>
+      </div>
+      <button class="ghost" id="initBtn" onclick="initProfile(false)"
+              style="padding:12px 16px;font-size:11px">Crear perfil desde CV</button>
+      <div id="initResult" class="hint"></div>
+    </div>
+  </div>
+
+  <footer><span>compilado localmente · MiKTeX + Python</span><span>sin nube · sin APIs de pago</span></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+$("today").textContent = new Date().toLocaleDateString("es-CR",
+  {year:"numeric", month:"long", day:"numeric"});
+
+function chips(el, title, words, cls){
+  el.innerHTML = words && words.length
+    ? `<h3>${title}</h3><div class="chips">` +
+      words.map(w=>`<span class="chip ${cls}">${w}</span>`).join("") + "</div>"
+    : "";
+}
+
+function fileButtons(files){
+  const order = ["pdf","docx","markdown","text","json","tex",
+                 "application_profile","analysis","ats_report"];
+  const label = {pdf:"⬇ PDF Harvard", docx:"DOCX", markdown:"Markdown", text:"Texto ATS",
+                 json:"JSON", tex:"LaTeX", application_profile:"Perfil autofill",
+                 analysis:"Análisis", ats_report:"Reporte ATS"};
+  return order.filter(k=>files[k])
+    .map(k=>`<a class="dl ${k==="pdf"?"pdf":""}" href="${files[k]}"
+             ${k==="pdf"?'target="_blank"':""}>${label[k]||k}</a>`).join("");
+}
+
+async function generate(){
+  const btn = $("go");
+  const jd = $("jd").value.trim();
+  $("error").style.display = "none";
+  if(jd.length < 40){
+    $("error").textContent = "Pegue la descripción completa del puesto (muy corta).";
+    $("error").style.display = "block"; return;
+  }
+  btn.disabled = true; btn.classList.add("pressing");
+  btn.textContent = "Componiendo…";
+  try{
+    const res = await fetch("/api/generate", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({jd_text: jd, company: $("company").value,
+                            language: $("lang").value})
+    });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.error || res.statusText);
+    lastPackage = data.package;
+
+    const famLabel = {data:"Datos", support:"Soporte IT", qa:"QA", frontend:"Frontend",
+                      development:"Desarrollo", sales:"Ventas"}[data.family] || "General";
+    $("stats").innerHTML = `
+      <div class="stat"><div class="v crimson">${data.match_percentage}%</div>
+        <div class="k">Match ATS</div></div>
+      <div class="stat"><div class="v">${data.seniority || "—"}</div>
+        <div class="k">Seniority detectado</div></div>
+      <div class="stat"><div class="v">${famLabel}</div>
+        <div class="k">Perfil aplicado</div></div>
+      <div class="stat"><div class="v ${data.ats_passed ? "ok":"crimson"}">
+        ${data.ats_passed ? "PASA":"REVISAR"}</div>
+        <div class="k">Parseo ATS del PDF</div></div>`;
+    chips($("kwHave"), "Fortalezas presentes", data.matched_keywords, "have");
+    chips($("kwMiss"), "Brechas honestas (no se inventan)", data.missing_keywords, "miss");
+    $("downloads").innerHTML = fileButtons(data.files);
+    $("warns").textContent = (data.warnings||[]).join(" · ");
+    $("result").style.display = "block";
+    $("result").scrollIntoView({behavior:"smooth"});
+    loadHistory();
+  }catch(err){
+    $("error").textContent = "Error: " + err.message;
+    $("error").style.display = "block";
+  }finally{
+    btn.disabled = false; btn.classList.remove("pressing");
+    btn.innerHTML = "Componer aplicación&nbsp;→";
+  }
+}
+
+async function loadHistory(){
+  try{
+    const res = await fetch("/api/history");
+    const rows = await res.json();
+    $("clearAll").style.display = rows.length ? "inline-block" : "none";
+    if(!rows.length){
+      $("history").innerHTML = '<p class="empty">Aún no hay aplicaciones generadas.</p>';
+      return;
+    }
+    $("history").innerHTML = `<table>
+      <tr><th>Fecha</th><th>Objetivo</th><th>Match</th><th>ATS</th><th>Descargas</th><th></th></tr>` +
+      rows.map(r=>`<tr>
+        <td class="mini">${(r.generated_at||"").replace("T","&nbsp;·&nbsp;")}</td>
+        <td><strong>${r.target||"—"}</strong></td>
+        <td>${r.match_percentage!=null ? r.match_percentage+"%" : "—"}</td>
+        <td>${r.ats_passed===true ? "✓" : r.ats_passed===false ? "revisar" : "—"}</td>
+        <td>${r.files.pdf?`<a href="${r.files.pdf}" target="_blank">PDF</a>`:""}
+            ${r.files.docx?`<a href="${r.files.docx}">DOCX</a>`:""}
+            ${r.files.text?`<a href="${r.files.text}">TXT</a>`:""}</td>
+        <td style="white-space:nowrap">
+          <button class="del" title="Autollenar una aplicación con este CV"
+             onclick="autofillFromHistory('${r.package}')">⚡</button>
+          <button class="del" title="Eliminar este registro"
+             onclick="deleteOne('${r.package}','${(r.target||"").replace(/'/g,"")}')">×</button></td>
+      </tr>`).join("") + "</table>";
+  }catch(_){
+    $("history").innerHTML = '<p class="empty">No se pudo cargar el historial.</p>';
+  }
+}
+
+async function deleteOne(pkg, label){
+  if(!confirm(`¿Eliminar el registro "${label || pkg}" y todos sus archivos?`)) return;
+  try{
+    const res = await fetch("/api/history/delete", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({package: pkg})
+    });
+    if(!res.ok){ const d = await res.json(); throw new Error(d.error || res.statusText); }
+    loadHistory();
+  }catch(err){ alert("No se pudo eliminar: " + err.message); }
+}
+
+async function deleteAll(){
+  if(!confirm("¿Eliminar TODOS los registros del historial y sus archivos generados?\nEsta acción no se puede deshacer.")) return;
+  try{
+    const res = await fetch("/api/history/delete", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({all: true})
+    });
+    if(!res.ok){ const d = await res.json(); throw new Error(d.error || res.statusText); }
+    loadHistory();
+  }catch(err){ alert("No se pudo limpiar: " + err.message); }
+}
+
+let lastPackage = null;   // most recent generation (used by autofill)
+let fjData = [];          // last find-jobs results (used by "Usar")
+
+async function findJobs(){
+  const btn = $("fjBtn"), out = $("fjResults");
+  btn.disabled = true; btn.textContent = "Buscando…";
+  out.innerHTML = '<p class="empty">Consultando bolsas públicas…</p>';
+  try{
+    const res = await fetch("/api/find-jobs", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({keywords: $("fjKeywords").value, limit: 12})
+    });
+    const d = await res.json();
+    if(!res.ok) throw new Error(d.error || res.statusText);
+    fjData = d.results;
+    if(!fjData.length){
+      out.innerHTML = '<p class="empty">Sin resultados con esos criterios '+
+        `(se revisaron ${d.total_fetched} puestos). Prueba otras palabras o edita config/job_sources.yaml.</p>`;
+      return;
+    }
+    out.innerHTML = `<table>
+      <tr><th>Match</th><th>Kw</th><th>Puesto</th><th>Empresa</th><th>Ubicación</th><th>Salario</th><th></th></tr>` +
+      fjData.map((r,i)=>`<tr>
+        <td>${r.match}%</td><td>${r.kw}</td>
+        <td><strong>${r.title}</strong></td>
+        <td>${r.company}</td>
+        <td class="mini">${r.location || "—"}</td>
+        <td class="mini">${r.salary || "n/p"}</td>
+        <td><button class="ghost" style="padding:4px 9px" onclick="useJob(${i})">Usar</button>
+            <a href="${r.url}" target="_blank" style="margin-left:6px">abrir</a></td>
+      </tr>`).join("") + "</table>" +
+      (d.skipped_boards.length ? `<p class="hint">Bolsas omitidas: ${d.skipped_boards.join("; ")}</p>` : "");
+  }catch(err){
+    out.innerHTML = `<p class="empty">Error: ${err.message}</p>`;
+  }finally{
+    btn.disabled = false; btn.textContent = "Buscar en bolsas públicas";
+  }
+}
+
+function useJob(i){
+  const job = fjData[i];
+  if(!job) return;
+  $("jd").value = job.description || "";
+  $("company").value = job.company || "";
+  $("afUrl").value = job.url || "";
+  document.querySelector('label[for="jd"]').scrollIntoView({behavior:"smooth"});
+}
+
+async function autofillNow(){
+  const url = $("afUrl").value.trim();
+  const out = $("afResult");
+  if(!url){ out.textContent = "Pega la URL de la página de aplicación."; return; }
+  const btn = $("afBtn");
+  btn.disabled = true; out.textContent = "Abriendo navegador y llenando campos…";
+  try{
+    const res = await fetch("/api/autofill", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({url, package: lastPackage})
+    });
+    const d = await res.json();
+    if(!res.ok) throw new Error(d.error || res.statusText);
+    out.innerHTML = `✔ ${d.filled.length} campo(s) llenados (${d.ats})` +
+      (d.resume_uploaded ? " · CV subido" : " · CV no subido (súbelo tú)") +
+      (d.resume_used ? `<br>CV usado: <code>${d.resume_used}</code>` : "") +
+      `<br><strong>${d.note}</strong>`;
+  }catch(err){
+    out.textContent = "Error: " + err.message;
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+async function autofillFromHistory(pkg){
+  const url = prompt("URL de la página de aplicación para autollenar\n(se usará el CV de ese registro):");
+  if(!url) return;
+  lastPackage = pkg;
+  $("afUrl").value = url;
+  $("result").style.display = "block";
+  autofillNow();
+  $("afResult").scrollIntoView({behavior:"smooth"});
+}
+
+async function loadProfile(){
+  try{
+    const res = await fetch("/api/profile");
+    const p = await res.json();
+    if(!p.ok){
+      $("who").textContent = "perfil no válido";
+      $("pName").textContent = "Perfil no válido";
+      $("pMeta").textContent = "Revisa master_resume/ y corre `cvbuilder validate`";
+      return;
+    }
+    $("who").textContent = p.name;
+    $("pName").textContent = p.name + (p.needs_review ? " ⚠" : "");
+    $("pMeta").textContent =
+      `${p.title || ""} · ${p.email} · ${p.experiences} experiencia(s) · ${p.skills} skill(s)` +
+      (p.needs_review ? " · COMPLETA LOS TODO EN master_resume/" : "");
+  }catch(_){ $("who").textContent = "—"; }
+}
+
+function _b64(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(",")[1]);
+    r.onerror = reject;
+    r.readAsDataURL(file);
+  });
+}
+
+async function initProfile(force){
+  const input = $("cvFiles");
+  const out = $("initResult");
+  if(!input.files.length){ out.textContent = "Selecciona al menos un PDF."; return; }
+  const btn = $("initBtn");
+  btn.disabled = true; out.textContent = "Procesando…";
+  try{
+    const files = [];
+    for(const f of input.files){
+      files.push({name: f.name, data: await _b64(f)});
+    }
+    const res = await fetch("/api/init-profile", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({files, force})
+    });
+    const d = await res.json();
+    if(!res.ok) throw new Error(d.error || res.statusText);
+    if(d.needs_force){
+      const current = $("who").textContent;
+      if(confirm(`Ya existe el perfil de "${current}".\n\n¿Reemplazarlo? Se guardará un respaldo automático de sus datos.`)){
+        btn.disabled = false;
+        return initProfile(true);
+      }
+      out.textContent = "Cancelado — el perfil actual no se tocó.";
+      return;
+    }
+    out.innerHTML = `✔ Esqueleto creado para <strong>${d.name_guess || "(nombre no detectado)"}</strong>` +
+      (d.backup_dir ? `<br>Respaldo del perfil anterior: <code>${d.backup_dir}</code>` : "") +
+      `<br>Ahora completa los <code>TODO</code> en <code>${d.master_dir}</code> ` +
+      `usando <code>EXTRACTED_SOURCES.md</code> y valida con <code>cvbuilder validate</code>.`;
+    input.value = "";
+    loadProfile();
+  }catch(err){
+    out.textContent = "Error: " + err.message;
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+loadProfile();
+loadHistory();
+</script>
+</body>
+</html>

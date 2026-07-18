@@ -1,0 +1,79 @@
+# Job families — used to pick the matching title/summary variant from
+# profile.yaml and to classify postings. A family is detected when the JD
+# contains >= 2 of its ontology keywords, or a title hint appears in the
+# opening lines. Edit freely; keys must match profile.yaml variant keys.
+
+data:
+  keywords: [ETL, Data warehousing, Data modeling, Power BI, Tableau, Looker,
+             Medallion architecture, Apache Spark, Apache Airflow, dbt,
+             Apache Kafka, Snowflake, Databricks, BigQuery, Redshift,
+             Data validation, Machine learning, Reporting]
+  title_hints: [data engineer, data analyst, ingeniero de datos, analista de datos, bi ]
+
+support:
+  keywords: [IT support, Ticketing systems, Windows, Microsoft 365,
+             Active Directory, RMM, Customer service, User onboarding,
+             CompTIA A+, Networking]
+  title_hints: [help desk, service desk, it support, technical support,
+                soporte, mesa de ayuda]
+
+customer_service:
+  keywords: [Call center, Customer service, CRM, Communication,
+             Ticketing systems]
+  title_hints: [call center, contact center, customer service,
+                customer support, customer care, servicio al cliente,
+                atención al cliente, bpo, representative, agent, agente]
+
+qa:
+  keywords: [QA, Functional testing, Test planning, UAT, ISTQB,
+             Defect management, Test automation, Postman, JMeter, Xray]
+  title_hints: [qa , qa/, qa analyst, tester, quality assurance,
+                quality analyst, calidad de software]
+
+frontend:
+  keywords: [React, Angular, Vue, Bootstrap, Tailwind CSS, HTML, CSS,
+             JavaScript, TypeScript]
+  title_hints: [frontend, front-end, front end, ui developer]
+
+development:
+  keywords: [Python, Java, C#, PHP, Go, REST APIs, NoSQL,
+             Relational databases, Docker, CI/CD]
+  title_hints: [software developer, software engineer, fullstack, full stack,
+                backend, desarrollador]
+
+sales:
+  keywords: [Customer service, Communication]
+  title_hints: [sales, account executive, account manager, customer success,
+                business development, ventas, comercial]
+
+marketing:
+  keywords: [Digital marketing, Social media, Content marketing,
+             Email marketing, Google Analytics, Branding]
+  title_hints: [marketing, growth marketing, seo specialist,
+                community manager, content creator, creador de contenido]
+
+design:
+  keywords: [UI/UX, Figma, Graphic design, Prototyping, Design systems]
+  title_hints: [designer, diseñador, ux, ui designer, graphic, diseño]
+
+project_management:
+  keywords: [Project management, Risk management, Budgeting, Roadmapping,
+             Agile, Jira]
+  title_hints: [project manager, pmo, gestor de proyectos, scrum master,
+                project coordinator]
+
+security:
+  keywords: [Cybersecurity, SIEM, Penetration testing, Firewalls,
+             Security compliance, Incident response, Networking]
+  title_hints: [security, ciberseguridad, soc analyst, pentester, infosec]
+
+management:
+  keywords: [Team leadership, Operations, Administration, Budgeting,
+             Project management]
+  title_hints: [operations, administrativo, coordinator, coordinador,
+                supervisor, office manager]
+
+hr:
+  keywords: [Recruiting, Human resources, Payroll, HRIS]
+  title_hints: [recruiter, human resources, recursos humanos, talent,
+                people operations, hr ]

@@ -1,0 +1,176 @@
+# Work experience — merged from both resumes. The Spanish CV enriches the
+# English base where it adds true detail (Power BI, Medallion, Tailwind, etc.).
+# Every bullet is real content; nothing here is invented.
+
+- id: exp-data-project
+  company: Independent Project
+  role:
+    en: Data Engineering / Data Analysis Project
+    es: Proyecto de Data Engineering / Análisis de Datos
+  industry: Data
+  start_date: "2025-11"
+  end_date: "2025-12"
+  location: Costa Rica
+  job_families: [data-engineering, data-analysis]
+  related_projects: [proj-medallion-pipeline]
+  bullets:
+    - id: exp-data-project-b1
+      text:
+        en: >-
+          Built a data processing pipeline using Python and SQL to extract,
+          clean, transform, and validate structured information under an ETL
+          approach.
+        es: >-
+          Desarrollé un pipeline de datos utilizando Python y SQL para extraer,
+          limpiar y transformar información estructurada bajo un enfoque ETL.
+      skills: [Python, SQL, ETL, Data validation]
+      technologies: [Python, SQL]
+      keywords: [pipeline, extraction, transformation, cleaning, structured data]
+    - id: exp-data-project-b2
+      text:
+        en: >-
+          Applied the Medallion architecture to organize data into layers and
+          improve its quality before analysis.
+        es: >-
+          Apliqué la arquitectura Medallion para organizar los datos en capas y
+          mejorar su calidad antes del análisis.
+      skills: [Data modeling, Data quality]
+      technologies: [Medallion architecture]
+      keywords: [data layers, data quality, lakehouse]
+    - id: exp-data-project-b3
+      text:
+        en: >-
+          Created and optimized SQL queries for extraction, analysis, and
+          reporting, improving data processing efficiency by ~30%.
+        es: >-
+          Creé y optimicé consultas SQL para extracción, análisis y generación
+          de reportes, mejorando la eficiencia del procesamiento de datos en un
+          30%.
+      skills: [SQL, Query optimization, Reporting]
+      technologies: [SQL]
+      keywords: [query optimization, reporting, efficiency]
+      metric: "~30% improvement in data processing efficiency"
+    - id: exp-data-project-b4
+      text:
+        en: >-
+          Implemented views and dashboards in Power BI to visualize indicators
+          and support decision-making.
+        es: >-
+          Implementé vistas y tableros en Power BI para facilitar la
+          visualización de indicadores y apoyar la toma de decisiones.
+      skills: [Data visualization, Reporting]
+      technologies: [Power BI]
+      keywords: [dashboards, visualization, KPIs, decision support]
+    - id: exp-data-project-b5
+      text:
+        en: >-
+          Applied data validations to ensure consistency, accuracy, and quality
+          across the processed information.
+        es: >-
+          Apliqué validaciones de datos para asegurar consistencia, exactitud y
+          calidad en la información procesada.
+      skills: [Data validation, Data quality]
+      technologies: []
+      keywords: [data validation, consistency, accuracy]
+
+- id: exp-blueriver
+  company: BlueRiver Solutions
+  role:
+    en: Front-End Developer
+    es: Desarrollador Front-End
+  industry: Business Solutions
+  start_date: "2022-07"
+  end_date: "2025-12"
+  location: San José, Costa Rica
+  job_families: [frontend, software-development, data-integration]
+  related_projects: []
+  bullets:
+    - id: exp-blueriver-b1
+      text:
+        en: >-
+          Developed frontend components and modules with Bootstrap/Tailwind,
+          applying reuse and maintainability best practices.
+        es: >-
+          Desarrollé componentes y módulos frontend utilizando Bootstrap/Tailwind,
+          aplicando buenas prácticas de reutilización y mantenimiento.
+      skills: [Frontend development, Reusability]
+      technologies: [Bootstrap, Tailwind CSS, JavaScript, TypeScript]
+      keywords: [components, modules, maintainability]
+    - id: exp-blueriver-b2
+      text:
+        en: >-
+          Integrated REST APIs to bring data into applications, handling JSON
+          structures and information flows.
+        es: >-
+          Implementé consumo de APIs REST para integrar datos en aplicaciones,
+          gestionando estructuras JSON y flujos de información.
+      skills: [API integration, Data integration]
+      technologies: [REST APIs, JSON]
+      keywords: [rest api, integration, json]
+    - id: exp-blueriver-b3
+      text:
+        en: >-
+          Collaborated with backend developers and stakeholders to translate
+          business requirements into technical solutions.
+        es: >-
+          Colaboré con equipos multidisciplinarios para traducir requerimientos
+          de negocio en soluciones tecnológicas orientadas a datos.
+      skills: [Collaboration, Requirements understanding]
+      technologies: []
+      keywords: [stakeholders, requirements, cross-functional]
+    - id: exp-blueriver-b4
+      text:
+        en: >-
+          Processed and validated data from backend services for use in
+          interfaces, reports, and operational visualization.
+        es: >-
+          Procesé y validé datos provenientes de servicios backend para su uso
+          en interfaces, reportes y visualización operativa.
+      skills: [Data validation, Data preparation]
+      technologies: []
+      keywords: [data validation, reporting, visualization]
+    - id: exp-blueriver-b5
+      text:
+        en: >-
+          Documented technical processes and workflows and participated in
+          continuous improvement within Agile environments using Jira and Git.
+        es: >-
+          Documenté flujos de trabajo y participé en procesos de mejora continua
+          en entornos Agile utilizando Jira y Git.
+      skills: [Technical documentation, Agile, Continuous improvement]
+      technologies: [Jira, Git]
+      keywords: [documentation, agile, scrum]
+
+- id: exp-tecvalle
+  company: Tecnológico del Valle
+  role:
+    en: Software Developer
+    es: Desarrollador de Software
+  industry: Education
+  start_date: "2020-08"
+  end_date: "2021-06"
+  location: San José, Costa Rica
+  job_families: [software-development, backend]
+  related_projects: []
+  bullets:
+    - id: exp-tecvalle-b1
+      text:
+        en: Developed a PHP/MySQL web application supporting business processes.
+        es: Desarrollé una aplicación web PHP/MySQL para apoyar procesos de negocio.
+      skills: [Web development, Backend development]
+      technologies: [PHP, MySQL]
+      keywords: [web application, business processes]
+    - id: exp-tecvalle-b2
+      text:
+        en: Created and optimized SQL queries and managed relational databases.
+        es: Creé y optimicé consultas SQL y administré bases de datos relacionales.
+      skills: [SQL, Database management]
+      technologies: [SQL, MySQL]
+      keywords: [sql, relational databases, query optimization]
+    - id: exp-tecvalle-b3
+      text:
+        en: Documented requirements and provided user support.
+        es: Documenté requerimientos y brindé soporte a usuarios.
+      skills: [Technical documentation, User support]
+      technologies: []
+      keywords: [requirements, documentation, support]

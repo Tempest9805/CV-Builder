@@ -1,0 +1,119 @@
+((# Harvard-style single-page resume template (reusable). Rendered by
+   HarvardRenderer. Statement/expression delimiters use paren-star and
+   triple-paren; compiles with xelatex (preferred) or pdflatex via Carlito. #))
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{carlito}
+  \renewcommand{\familydefault}{\sfdefault}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Carlito}
+\fi
+
+\usepackage[margin=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt plus 0.5pt}
+
+((# --- Section headers: bold uppercase with a full-width rule beneath --- #))
+\titleformat{\section}
+  {\normalfont\large\bfseries}{}{0em}{\MakeUppercase}[{\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+
+((# --- Tight bullet list to preserve single-page density --- #))
+\newlist{bullets}{itemize}{1}
+\setlist[bullets]{leftmargin=1.4em, label=\textbullet, itemsep=0.5pt,
+                  parsep=0pt, topsep=1pt, partopsep=0pt}
+
+((# --- One experience/education header row: title left, dates right --- #))
+\newcommand{\entryheader}[2]{\textbf{#1}\hfill #2\par}
+\newcommand{\entrysub}[1]{\textit{#1}\par\vspace{1pt}}
+
+\begin{document}
+
+((# ================================ HEADER ============================= #))
+\begin{center}
+  {\LARGE\bfseries ((( view.name | latex )))}\\[1pt]
+  ((* if view.title *)){\normalsize ((( view.title | latex )))}\\[2pt]((* endif *))
+  ((# Contact line with clickable links (email + web links); same visible text
+     as the plain contact_line used by the ATS/text exports. #))
+  {\small
+  ((* set sep = joiner('  \\textbullet{}  ') *))
+  ((* if view.location *))((( sep() )))((( view.location | latex )))((* endif *))
+  ((* if view.email *))((( sep() )))\href{mailto:((( view.email )))}{((( view.email | latex )))}((* endif *))
+  ((* if view.phone *))((( sep() )))((( view.phone | latex )))((* endif *))
+  ((* for label, link in view.links.items() *))
+  ((( sep() )))\href{((( link | full_url )))}{((( link | latex )))}
+  ((* endfor *))
+  }
+\end{center}
+\vspace{1pt}
+
+((# =============================== SUMMARY ============================= #))
+((* if view.summary *))
+\section{Summary}
+((( view.summary | latex )))
+((* endif *))
+
+((# =============================== SKILLS ============================= #))
+((* if view.skill_groups *))
+\section{Skills}
+((* for category, items in view.skill_groups *))
+\textbf{((( category | latex ))):} ((( items | latex )))\par
+((* endfor *))
+((* endif *))
+
+((# ============================= EXPERIENCE =========================== #))
+((* if view.experiences *))
+\section{Experience}
+((* for exp in view.experiences *))
+\entryheader{((( exp.role | latex )))}{((( exp.dates | latex )))}
+((* set sub = exp.company ~ ((' — ' ~ exp.location) if exp.location else '') *))
+\entrysub{((( sub | latex )))}
+((* if exp.bullets *))
+\begin{bullets}
+((* for b in exp.bullets *))
+  \item ((( b.text | latex )))
+((* endfor *))
+\end{bullets}
+((* endif *))
+\vspace{2pt}
+((* endfor *))
+((* endif *))
+
+((# ============================= EDUCATION ============================ #))
+((* if view.education *))
+\section{Education}
+((* for edu in view.education *))
+\entryheader{((( edu.institution | latex )))}{((( edu.dates | latex )))}
+((* set deg = edu.degree ~ (' (In progress)' if edu.status == 'in_progress' else '') *))
+\entrysub{((( deg | latex )))}
+((* endfor *))
+((* endif *))
+
+((# =========================== CERTIFICATIONS ========================= #))
+((* if view.certifications *))
+\section{Certifications}
+\begin{bullets}
+((* for cert in view.certifications *))
+  ((* set status = ' (In preparation)' if cert.status == 'in_preparation' else (' (In progress)' if cert.status == 'in_progress' else '') *))
+  \item \textbf{((( cert.name | latex )))}((* if cert.issuer *)) — ((( cert.issuer | latex )))((* endif *))((* if cert.date *)) \hfill ((( cert.date | latex )))((* endif *))((( status | latex )))
+((* endfor *))
+\end{bullets}
+((* endif *))
+
+((# ============================= LANGUAGES ============================ #))
+((* if view.languages *))
+\section{Languages}
+((( view.languages | latex )))
+((* endif *))
+
+\end{document}

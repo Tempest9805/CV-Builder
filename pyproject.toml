@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvbuilder"
+version = "0.1.0"
+description = "Local, deterministic Career Automation Platform — paste a Job Description, get an honest ATS-optimized Harvard-style application package."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Daniel Chaves Vargas" }]
+dependencies = [
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "PyYAML>=6.0",
+    "Jinja2>=3.1",
+    "PyMuPDF>=1.24",
+    "typer>=0.12",
+    "rich>=13.7",
+    "rapidfuzz>=3.6",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+autofill = ["playwright>=1.44"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "playwright>=1.44"]
+
+[project.scripts]
+cvbuilder = "cvbuilder.interface.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cvbuilder = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

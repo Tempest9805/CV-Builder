@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.cache/
+
+# Editors
+.vscode/
+.idea/
+
+# Environment
+.env
+
+# Persistent browser login profile for autofill (contains session cookies)
+config/.browser_profile/
+
+# Personal application answers (salary, city, work authorization) — use
+# config/application_answers.example.yaml as the committed template.
+config/application_answers.yaml
+
+# Master DB backups created when re-profiling
+master_resume-backup-*/
+
+# Generated application packages (history is opt-in; keep out of VCS by default)
+output/
+resumes/generated/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+
+# OS
+Thumbs.db
+.DS_Store

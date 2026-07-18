@@ -1,0 +1,16 @@
+# Certifications — status is truthful: obtained | in_progress | in_preparation.
+- id: cert-uiux-figma
+  name: UI/UX Masterclass
+  issuer: Figma
+  date: "2024-01"
+  status: obtained
+- id: cert-sfpc
+  name: Scrum Foundation Professional Certificate (SFPC)
+  issuer: CertiProf
+  date: "2024-01"
+  status: obtained
+- id: cert-az104
+  name: Microsoft Azure Administrator (AZ-104)
+  issuer: Microsoft
+  date: "2025"
+  status: in_preparation

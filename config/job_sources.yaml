@@ -1,0 +1,43 @@
+# Boards polled by the OPTIONAL `find-jobs` command. Manual flow (pasting a JD
+# into jobs/*.txt) keeps working without this — this is a convenience, not a
+# requirement.
+#
+# These are official, public ATS APIs (no scraping, no login):
+#   Greenhouse: https://boards-api.greenhouse.io/v1/boards/<slug>/jobs?content=true
+#   Lever:      https://api.lever.co/v0/postings/<slug>?mode=json
+#
+# Add/remove company slugs freely. Source of candidates: the STEMJobsCR
+# monitored-boards sheet (companies hiring in CR/LATAM).
+
+greenhouse:
+  - acquia
+  - zscaler
+  - sonicwall
+
+lever:
+  - 3pillarglobal
+  - smarsh
+  - oowlish
+  - sysdig
+  - activecampaign
+
+# freehire.dev — free open-source tech-job aggregator (no API key). Each entry
+# is a saved search; results link to the ORIGINAL ATS posting (autofill-ready).
+# Params: q, category, regions[], countries[], work_mode, seniority[], limit.
+#
+# ROLE FAMILIES: one search per role type so the tool serves ANY profile — the
+# ranking against the active Master DB does the personalization (a QA person's
+# master ranks QA jobs first; a data person's master ranks data jobs first).
+# Add/remove families or tweak regions/seniority freely. Available categories:
+# management, sales, support, data_analytics, marketing, project_management,
+# design, security, architecture, qa, product, devops, mobile, fullstack,
+# data_engineering, backend, data_science, ai_engineering, frontend, sre.
+freehire:
+  - {category: data_engineering, regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}
+  - {category: data_analytics,   regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}
+  - {category: frontend,         regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}
+  - {category: fullstack,        regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}
+  - {category: backend,          regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}
+  - {category: qa,               regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}
+  - {category: support,          regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}   # soporte IT / help desk
+  - {category: sales,            regions: [latam, americas], work_mode: remote, seniority: [junior, middle], limit: 15}   # ventas tech / customer success

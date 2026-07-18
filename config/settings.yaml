@@ -1,0 +1,28 @@
+# cv-builder default configuration.
+# Paths are resolved relative to the project root unless absolute.
+# Environment variables (prefix CVB_, nested with __) override these values.
+
+language: en                 # default output language: en | es
+
+paths:
+  master_resume: master_resume
+  templates: templates
+  jobs: jobs
+  output: output
+  originals: resumes/originals
+  generated: resumes/generated
+
+latex:
+  # pdflatex is the default: MiKTeX's `carlito` package bundles the Carlito
+  # font (a metric-compatible Calibri clone), so output matches the Word
+  # template with no dependency on system-installed fonts. xelatex works too
+  # but on Windows only finds fonts installed at the OS level.
+  engine: pdflatex           # pdflatex | xelatex | lualatex
+  bin_dir: null              # null = auto-detect MiKTeX; else absolute path to bin/x64
+  enable_installer: true     # force non-interactive package installation
+  timeout_seconds: 240
+
+generation:
+  max_bullets_per_experience: 4   # keep the resume to a single page
+  max_experiences: 4
+  single_page: true

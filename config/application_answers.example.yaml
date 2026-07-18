@@ -1,0 +1,28 @@
+# TEMPLATE — copy to config/application_answers.yaml and fill with YOUR
+# real answers (city, salary expectation, work authorization). The personal
+# copy is gitignored; this example is used as fallback so a fresh clone
+# works out of the box.
+personal:
+  city: San José
+  gender: ""
+  pronouns: ""
+
+work_authorization:
+  authorized_countries: [Costa Rica]
+  requires_sponsorship: false
+
+preferences:
+  remote_only: true
+  salary_expectation_crc: 600000
+  salary_currency: CRC
+  notice_period: "Immediate"
+  earliest_start_date: ""
+
+links:
+  github: ""
+
+common_answers:
+  "How did you hear about this role?": "Job board"
+  "Are you legally authorized to work in this country?": "Yes"
+  "Do you now or in the future require sponsorship?": "No"
+  "Are you comfortable working remotely?": "Yes"

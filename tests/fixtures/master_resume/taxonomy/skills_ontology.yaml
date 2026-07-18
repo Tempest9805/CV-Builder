@@ -1,0 +1,133 @@
+# General skill/technology ontology used to recognize keywords in job
+# descriptions. This is REFERENCE DATA, not a claim about the candidate — it
+# lets the analyzer detect JD keywords the candidate may or may not have, which
+# is how "missing keywords" (honest gaps) are computed. Each entry: canonical
+# name + aliases (all matched case-insensitively).
+
+- {name: SQL, aliases: [t-sql, pl/sql, sql server, mysql, postgresql, postgres, oracle sql]}
+- {name: Python, aliases: [python3, pandas, numpy, pyspark]}
+- {name: JavaScript, aliases: [js, node.js, nodejs, ecmascript]}
+- {name: TypeScript, aliases: [ts]}
+- {name: Java, aliases: []}
+- {name: "C#", aliases: [csharp, dotnet, .net]}
+- {name: PHP, aliases: [laravel]}
+- {name: Go, aliases: [golang]}
+- {name: R, aliases: []}
+- {name: Scala, aliases: []}
+
+- {name: ETL, aliases: [elt, extract transform load, data pipeline, data pipelines, data ingestion]}
+- {name: Data warehousing, aliases: [data warehouse, dwh, dimensional modeling, star schema]}
+- {name: Data modeling, aliases: [data modelling, schema design]}
+- {name: Data validation, aliases: [data quality, data cleansing, data cleaning]}
+- {name: Power BI, aliases: [powerbi, dax]}
+- {name: Tableau, aliases: []}
+- {name: Looker, aliases: [lookml]}
+- {name: Reporting, aliases: [dashboards, data visualization, bi reporting]}
+- {name: Medallion architecture, aliases: [lakehouse, bronze silver gold]}
+- {name: Apache Spark, aliases: [spark, pyspark]}
+- {name: Apache Airflow, aliases: [airflow]}
+- {name: dbt, aliases: [data build tool]}
+- {name: Apache Kafka, aliases: [kafka, streaming]}
+- {name: Snowflake, aliases: []}
+- {name: Databricks, aliases: [azure databricks]}
+- {name: BigQuery, aliases: [google bigquery]}
+- {name: Redshift, aliases: [amazon redshift]}
+- {name: Machine learning, aliases: [ml, scikit-learn, tensorflow, pytorch]}
+
+- {name: Azure, aliases: [microsoft azure, azure data factory, adf, synapse, azure synapse]}
+- {name: AWS, aliases: [amazon web services, s3, glue, lambda, ec2]}
+- {name: GCP, aliases: [google cloud, google cloud platform]}
+- {name: Docker, aliases: [containers, containerization]}
+- {name: Kubernetes, aliases: [k8s]}
+- {name: Terraform, aliases: [infrastructure as code, iac]}
+- {name: CI/CD, aliases: [continuous integration, continuous delivery, github actions, jenkins]}
+
+- {name: REST APIs, aliases: [rest, restful, api integration, web services, graphql]}
+- {name: JSON, aliases: [json/csv, xml]}
+- {name: Relational databases, aliases: [rdbms, relational database]}
+- {name: NoSQL, aliases: [mongodb, cassandra, dynamodb, redis]}
+
+- {name: React, aliases: [react.js, reactjs]}
+- {name: Angular, aliases: []}
+- {name: Vue, aliases: [vue.js, vuejs]}
+- {name: Bootstrap, aliases: []}
+- {name: Tailwind CSS, aliases: [tailwind]}
+- {name: HTML, aliases: [html5]}
+- {name: CSS, aliases: [css3, sass, scss]}
+
+- {name: Git, aliases: [github, gitlab, version control, control de versiones]}
+- {name: Jira, aliases: []}
+- {name: Confluence, aliases: []}
+
+# --- IT Support / Help Desk (with Spanish aliases) ---
+- {name: IT support, aliases: [help desk, helpdesk, service desk, technical support, desktop support, user support, end user support, soporte técnico, mesa de ayuda, soporte a usuarios]}
+- {name: Windows, aliases: [windows 10, windows 11, windows 10/11, windows server]}
+- {name: Microsoft 365, aliases: [office 365, m365, microsoft office]}
+- {name: Active Directory, aliases: [azure ad, azure active directory, entra id]}
+- {name: Networking, aliases: [tcp/ip, dns, dhcp, vpn, lan, redes, networking concepts]}
+- {name: Ticketing systems, aliases: [ticketing, ticket-driven, sla, connectwise, autotask, halopsa, zendesk, freshdesk, jira service management]}
+- {name: CompTIA A+, aliases: [comptia, network+, security+]}
+- {name: RMM, aliases: [remote monitoring, intune, microsoft intune, remote desktop]}
+- {name: Customer service, aliases: [customer support, customer-first, atención al cliente, servicio al cliente, customer success, customer care, customer experience, client support, soporte al cliente]}
+- {name: Call center, aliases: [contact center, call-center, bpo, inbound calls, outbound calls, phone support, chat support, atención telefónica, centro de llamadas]}
+- {name: CRM, aliases: [salesforce, hubspot, crm systems, crm software]}
+- {name: User onboarding, aliases: [onboarding, offboarding, access provisioning, provisioning]}
+
+# --- Marketing ---
+- {name: Digital marketing, aliases: [marketing digital, seo, sem, google ads, meta ads, paid media, performance marketing]}
+- {name: Social media, aliases: [redes sociales, community management, social media management, community manager]}
+- {name: Content marketing, aliases: [content creation, copywriting, creación de contenido, content strategy]}
+- {name: Email marketing, aliases: [mailchimp, newsletters, email campaigns]}
+- {name: Google Analytics, aliases: [ga4, web analytics, analítica web]}
+- {name: Branding, aliases: [brand management, identidad de marca, brand strategy]}
+
+# --- Design ---
+- {name: UI/UX, aliases: [ux design, ui design, user experience, user interface, diseño ux, diseño ui, usability, ux/ui]}
+- {name: Figma, aliases: [sketch, adobe xd]}
+- {name: Graphic design, aliases: [photoshop, illustrator, diseño gráfico, adobe creative suite, canva]}
+- {name: Prototyping, aliases: [wireframes, prototipos, mockups, wireframing]}
+- {name: Design systems, aliases: [design tokens, component library]}
+
+# --- Project Management ---
+- {name: Project management, aliases: [gestión de proyectos, project planning, pmp, pmi, project coordination]}
+- {name: Risk management, aliases: [gestión de riesgos, risk assessment]}
+- {name: Budgeting, aliases: [presupuestos, cost control, budget management]}
+- {name: Roadmapping, aliases: [product roadmap, release planning]}
+
+# --- Security ---
+- {name: Cybersecurity, aliases: [information security, infosec, ciberseguridad, seguridad informática, security operations]}
+- {name: SIEM, aliases: [splunk, microsoft sentinel, qradar]}
+- {name: Penetration testing, aliases: [pentesting, ethical hacking, vulnerability assessment, vulnerability management]}
+- {name: Firewalls, aliases: [network security, ids, ips, firewall administration]}
+- {name: Security compliance, aliases: [iso 27001, soc 2, gdpr, pci dss, security audits]}
+- {name: Incident response, aliases: [respuesta a incidentes, soc analyst, security incidents]}
+
+# --- Management / Operations ---
+- {name: Team leadership, aliases: [people management, liderazgo, gestión de equipos, team management, supervision]}
+- {name: Operations, aliases: [business operations, operaciones, process improvement, mejora de procesos, workflow optimization]}
+- {name: Administration, aliases: [office administration, administración, back office, administrative support]}
+
+# --- Human Resources ---
+- {name: Recruiting, aliases: [recruitment, talent acquisition, reclutamiento, sourcing, hiring, selección de personal]}
+- {name: Human resources, aliases: [recursos humanos, people operations, hr generalist, people ops]}
+- {name: Payroll, aliases: [planilla, nómina, compensation, benefits administration]}
+- {name: HRIS, aliases: [hr systems, applicant tracking system]}
+
+# --- QA / Testing (with Spanish aliases — many CR/LATAM postings are in Spanish) ---
+- {name: QA, aliases: [quality assurance, aseguramiento de calidad, qa analyst, software tester, calidad de software]}
+- {name: Functional testing, aliases: [pruebas funcionales, functional tests, pruebas de software, test cases, casos de prueba]}
+- {name: Test planning, aliases: [test sets, planes de prueba, test plan, estrategias de pruebas, test strategy]}
+- {name: UAT, aliases: [user acceptance testing, pruebas de aceptación]}
+- {name: ISTQB, aliases: []}
+- {name: Defect management, aliases: [gestión de defectos, seguimiento de defectos, bug tracking, defect tracking]}
+- {name: Test automation, aliases: [automatización de pruebas, automated testing, selenium, cypress, playwright]}
+- {name: Postman, aliases: [api testing, api lifecycle, pruebas de api]}
+- {name: JMeter, aliases: [performance testing, pruebas de rendimiento, load testing]}
+- {name: Xray, aliases: [xray for jira, zephyr, testrail]}
+- {name: Excel, aliases: [pivot tables, spreadsheets]}
+- {name: Agile, aliases: [scrum, kanban, agile/scrum, sprint, metodologías ágiles, ágiles, metodología ágil]}
+- {name: Technical documentation, aliases: [documentation, technical writing, documentación, knowledge base]}
+- {name: Requirements analysis, aliases: [requirements gathering, requirements understanding, business requirements, requerimientos, historias de usuario, criterios de aceptación]}
+- {name: Debugging, aliases: [troubleshooting]}
+- {name: Communication, aliases: [collaboration, stakeholder management, cross-functional, comunicación, colaboración, equipos multidisciplinarios]}
+- {name: Problem solving, aliases: [analytical thinking, critical thinking, resolución de problemas]}

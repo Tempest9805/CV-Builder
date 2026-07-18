@@ -1,0 +1,146 @@
+# Skills registry — aliases power ATS keyword matching against job descriptions.
+# Categories mirror the groupings used across both source resumes.
+
+# --- Languages ---
+- id: skill-sql
+  name: SQL
+  category: Languages
+  aliases: [T-SQL, SQL Server, PL/SQL]
+  proficiency: Advanced
+- id: skill-python
+  name: Python
+  category: Languages
+  aliases: [Python 3, scripting]
+  proficiency: Advanced
+- id: skill-javascript
+  name: JavaScript
+  category: Languages
+  aliases: [JS, ES6]
+  proficiency: Intermediate
+- id: skill-typescript
+  name: TypeScript
+  category: Languages
+  aliases: [TS]
+  proficiency: Intermediate
+- id: skill-php
+  name: PHP
+  category: Languages
+  aliases: []
+  proficiency: Intermediate
+
+# --- Data & Analytics ---
+- id: skill-etl
+  name: ETL
+  category: Data & Analytics
+  aliases: [extract transform load, data pipelines, data transformation]
+  proficiency: Intermediate
+- id: skill-powerbi
+  name: Power BI
+  category: Data & Analytics
+  aliases: [PowerBI, BI, business intelligence, dashboards]
+  proficiency: Intermediate
+- id: skill-data-validation
+  name: Data validation
+  category: Data & Analytics
+  aliases: [data quality, data cleaning, validation]
+  proficiency: Advanced
+- id: skill-reporting
+  name: Reporting
+  category: Data & Analytics
+  aliases: [reports, data visualization, visualization]
+  proficiency: Intermediate
+- id: skill-medallion
+  name: Medallion architecture
+  category: Data & Analytics
+  aliases: [lakehouse, bronze silver gold]
+  proficiency: Intermediate
+
+# --- Cloud & Data Platforms ---
+- id: skill-azure
+  name: Azure
+  category: Cloud & Data Platforms
+  aliases: [Microsoft Azure, Azure Fundamentals]
+  proficiency: Fundamentals
+- id: skill-databricks
+  name: Databricks
+  category: Cloud & Data Platforms
+  aliases: [Azure Databricks]
+  proficiency: Fundamentals
+- id: skill-azure-dw
+  name: Azure Data Warehouse
+  category: Cloud & Data Platforms
+  aliases: [data warehouse, Azure Synapse]
+  proficiency: Fundamentals
+
+# --- Integration ---
+- id: skill-rest
+  name: REST APIs
+  category: Integration
+  aliases: [REST, API integration, RESTful, web services]
+  proficiency: Advanced
+- id: skill-json
+  name: JSON
+  category: Integration
+  aliases: [JSON/CSV, data interchange]
+  proficiency: Advanced
+- id: skill-relational-db
+  name: Relational databases
+  category: Integration
+  aliases: [RDBMS, MySQL, relational database]
+  proficiency: Advanced
+
+# --- Frontend ---
+- id: skill-bootstrap
+  name: Bootstrap
+  category: Frontend
+  aliases: []
+  proficiency: Intermediate
+- id: skill-tailwind
+  name: Tailwind CSS
+  category: Frontend
+  aliases: [Tailwind]
+  proficiency: Intermediate
+
+# --- Tools & Platforms ---
+- id: skill-git
+  name: Git
+  category: Tools & Platforms
+  aliases: [GitHub, version control]
+  proficiency: Advanced
+- id: skill-jira
+  name: Jira
+  category: Tools & Platforms
+  aliases: []
+  proficiency: Intermediate
+- id: skill-excel
+  name: Excel
+  category: Tools & Platforms
+  aliases: [pivot tables, tablas dinámicas]
+  proficiency: Intermediate
+
+# --- Practices ---
+- id: skill-agile
+  name: Agile
+  category: Practices
+  aliases: [Scrum, Agile/Scrum, agile methodologies]
+  proficiency: Advanced
+- id: skill-documentation
+  name: Technical documentation
+  category: Practices
+  aliases: [documentation, technical writing]
+  proficiency: Advanced
+- id: skill-requirements
+  name: Requirements understanding
+  category: Practices
+  aliases: [requirements analysis, requirements gathering]
+  proficiency: Advanced
+- id: skill-debugging
+  name: Debugging
+  category: Practices
+  aliases: [troubleshooting]
+  proficiency: Intermediate
+- id: skill-user-support
+  name: User support
+  category: Practices
+  aliases: [it support, end user support, technical support]
+  proficiency: Intermediate

@@ -1,0 +1,26 @@
+# Projects — reusable units linked to experiences and certifications.
+- id: proj-medallion-pipeline
+  name: Data Processing Pipeline (Medallion Architecture)
+  summary:
+    en: >-
+      End-to-end ETL pipeline built with Python and SQL that organizes data
+      using the Medallion architecture and surfaces indicators through Power BI
+      dashboards.
+    es: >-
+      Pipeline ETL de extremo a extremo construido con Python y SQL que organiza
+      los datos con la arquitectura Medallion y expone indicadores mediante
+      tableros en Power BI.
+  technologies: [Python, SQL, Power BI, Medallion architecture, Databricks, Azure]
+  related_certifications: [cert-az104]
+  bullets:
+    - id: proj-medallion-b1
+      text:
+        en: >-
+          Structured raw, refined, and curated data layers to improve data
+          quality and reliability for analysis.
+        es: >-
+          Estructuré capas de datos crudos, refinados y curados para mejorar la
+          calidad y confiabilidad de la información para análisis.
+      skills: [Data modeling, Data quality]
+      technologies: [Medallion architecture]
+      keywords: [bronze silver gold, data layers, data quality]

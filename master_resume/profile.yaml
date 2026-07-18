@@ -1,0 +1,143 @@
+# Personal information — extracted verbatim from the two source resumes.
+name: Alex Mora Castillo
+title:
+  en: Data Engineer & Software Developer
+  es: Data Engineer · Frontend Developer
+location: Costa Rica
+email: alex.mora@example.com
+phone: "7100 2200"
+links:
+  LinkedIn: linkedin.com/in/alexmora-dev
+  Portfolio: alexmora-dev.example.com
+summary:
+  en: >-
+    Software Developer with a strong foundation in SQL, Python, and data-driven
+    solutions, currently specializing in Data Engineering. Experience working
+    with structured data, API integrations, and cross-functional teams to
+    translate business needs into technical solutions. Skilled in requirements
+    understanding, data validation, and technical documentation, with a focus on
+    delivering reliable and efficient systems.
+  es: >-
+    Bachiller en Informática Empresarial y Técnico en Data Engineering en
+    formación, con experiencia en desarrollo de software, analítica de datos e
+    integración de información mediante SQL y Python. Manejo procesos de
+    extracción, transformación y validación de datos, consumo de APIs REST,
+    generación de reportes y visualización básica en Power BI. Experiencia
+    trabajando con bases de datos relacionales, documentación técnica y
+    colaboración en entornos ágiles orientados a soluciones de negocio. Inglés
+    avanzado y enfoque en aprendizaje continuo, análisis y resolución de
+    problemas.
+
+# ---------------------------------------------------------------------------
+# Per-job-family variants — selected automatically when a posting matches the
+# family (taxonomy/job_families.yaml). EVERY line below is true and comes from
+# the same real experience; only the emphasis changes. Edit freely.
+# ---------------------------------------------------------------------------
+title_variants:
+  support:
+    en: IT Support & Software Professional
+    es: Profesional de Soporte IT y Software
+  qa:
+    en: Software Developer · Quality & Testing Focus
+    es: Desarrollador de Software · Enfoque en Calidad y Pruebas
+  frontend:
+    en: Front-End Developer
+    es: Desarrollador Front-End
+  development:
+    en: Software Developer
+    es: Desarrollador de Software
+  sales:
+    en: Technology Professional · Client & Business Focus
+    es: Profesional en Tecnología · Enfoque en Cliente y Negocio
+  customer_service:
+    en: Customer Support Professional · Technical Background
+    es: Profesional de Atención al Cliente · Perfil Técnico
+
+summary_variants:
+  support:
+    en: >-
+      IT professional with a software development background and hands-on
+      experience providing user support, troubleshooting, and technical
+      documentation. Comfortable diagnosing issues, documenting resolutions,
+      and communicating clearly with end users and technical teams. Azure
+      fundamentals (AZ-104 in preparation), advanced English, and a strong
+      service mindset built through years of translating business needs into
+      working solutions.
+    es: >-
+      Profesional de TI con base en desarrollo de software y experiencia real
+      en soporte a usuarios, troubleshooting y documentación técnica. Diagnóstico
+      de problemas, documentación de soluciones y comunicación clara con
+      usuarios finales y equipos técnicos. Fundamentos de Azure (AZ-104 en
+      preparación), inglés avanzado y fuerte orientación de servicio.
+  qa:
+    en: >-
+      Software Developer with a quality-first mindset: experienced in data
+      validation, requirements understanding, and technical documentation
+      across Agile teams (Scrum Foundation certified). Skilled at verifying
+      that solutions meet business criteria, documenting workflows, and
+      collaborating with developers and stakeholders to deliver reliable
+      systems. SQL and Python for test data preparation and analysis.
+    es: >-
+      Desarrollador de software con mentalidad de calidad: experiencia en
+      validación de datos, entendimiento de requerimientos y documentación
+      técnica en equipos ágiles (certificado Scrum Foundation). Verificación de
+      criterios de negocio, documentación de flujos y colaboración con
+      desarrollo y stakeholders. SQL y Python para preparación y análisis de
+      datos de prueba.
+  frontend:
+    en: >-
+      Front-End Developer with 3+ years building reusable, maintainable
+      components with Bootstrap and Tailwind, integrating REST APIs and JSON
+      data flows, and collaborating with backend teams and stakeholders in
+      Agile environments. Strong foundation in JavaScript/TypeScript, plus SQL
+      and data handling for interfaces, reports, and operational views.
+    es: >-
+      Desarrollador Front-End con más de 3 años construyendo componentes
+      reutilizables y mantenibles con Bootstrap y Tailwind, integrando APIs
+      REST y flujos JSON, y colaborando con backend y stakeholders en entornos
+      ágiles. Base sólida en JavaScript/TypeScript, más SQL y manejo de datos
+      para interfaces y reportes.
+  development:
+    en: >-
+      Software Developer experienced across the stack: web applications with
+      PHP/MySQL, front-end components with JavaScript/TypeScript, REST API
+      integration, and SQL over relational databases. Used to Agile teamwork
+      (Jira, Git), technical documentation, and turning business requirements
+      into working, reliable software.
+    es: >-
+      Desarrollador de software con experiencia en aplicaciones web PHP/MySQL,
+      componentes front-end con JavaScript/TypeScript, integración de APIs REST
+      y SQL sobre bases de datos relacionales. Trabajo ágil (Jira, Git),
+      documentación técnica y traducción de requerimientos de negocio a
+      software confiable.
+  sales:
+    en: >-
+      Technology professional who bridges business and technical teams:
+      years of experience gathering requirements from stakeholders, explaining
+      technical solutions in business terms, and supporting end users.
+      Advanced English, native Spanish, strong communication and
+      documentation skills, with a solid software and data foundation to
+      speak credibly about technical products.
+    es: >-
+      Profesional en tecnología que conecta negocio y equipos técnicos: años de
+      experiencia levantando requerimientos con stakeholders, explicando
+      soluciones técnicas en términos de negocio y dando soporte a usuarios.
+      Inglés avanzado, español nativo, comunicación y documentación sólidas,
+      con base real en software y datos.
+  customer_service:
+    en: >-
+      Customer-focused professional with advanced English and native Spanish,
+      experienced in supporting end users, resolving issues, and documenting
+      solutions clearly. Years of collaborating with stakeholders and
+      translating technical topics into plain language, backed by a solid IT
+      foundation (software development, Azure fundamentals) that speeds up
+      troubleshooting and tool adoption. Strong service mindset, patience,
+      and written/verbal communication.
+    es: >-
+      Profesional orientado al cliente con inglés avanzado y español nativo,
+      experiencia en soporte a usuarios finales, resolución de problemas y
+      documentación clara de soluciones. Años colaborando con stakeholders y
+      explicando temas técnicos en lenguaje simple, con base sólida en TI
+      (desarrollo de software, fundamentos de Azure) que acelera el
+      troubleshooting y la adopción de herramientas. Fuerte orientación de
+      servicio, paciencia y comunicación oral y escrita.

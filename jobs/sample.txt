@@ -1,0 +1,25 @@
+Junior Data Engineer — FinTech Analytics Team
+
+About the role
+We are looking for a Junior Data Engineer to help build and maintain our data
+pipelines. You will work with cross-functional teams to translate business
+requirements into reliable data solutions.
+
+Requirements
+- Solid foundation in SQL and Python
+- Experience building ETL / data pipelines
+- Understanding of relational databases and data validation
+- Familiarity with REST APIs and JSON data handling
+- Experience with a cloud platform such as Azure or AWS
+- Strong communication and problem solving skills
+- Comfortable working in an Agile/Scrum environment
+
+Nice to have
+- Experience with Power BI or Tableau for reporting and dashboards
+- Exposure to Apache Airflow or dbt
+- Knowledge of Snowflake or Databricks
+- Familiarity with Docker
+
+What we offer
+A collaborative team, mentorship, and the opportunity to grow into a
+mid-level data engineering role.

@@ -1,0 +1,19 @@
+# Education — extracted verbatim from both resumes.
+- id: edu-delta
+  degree:
+    en: Técnico en Data Engineering
+    es: Técnico en Data Engineering
+  institution: Instituto Técnico Delta
+  start_date: "2025-06"
+  end_date: "2026-08"
+  location: Costa Rica
+  status: in_progress
+- id: edu-valle
+  degree:
+    en: Bachelor's Degree in Business Informatics
+    es: Bachillerato en Informática Empresarial
+  institution: Universidad del Valle
+  start_date: "2018-07"
+  end_date: "2023-11"
+  location: Costa Rica
+  status: completed
